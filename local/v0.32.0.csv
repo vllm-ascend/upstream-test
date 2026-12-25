@@ -152,7 +152,7 @@ tests/models/multimodal/processing/test_whisper.py,passed,,,,v0.32.0,
 tests/models/multimodal/test_aria.py,failed,FAILED tests/models/multimodal/test_aria.py::test_aria_expert_weights_load_with_checkpoint_layout[experts.fc1.weight-experts.w13_weight-experts.routed_experts.w13_weight] - KeyError: 'experts.fc1.weight',ARIA 专家权重加载时 checkpoint key experts.fc1.weight 不存在,已删除,v0.32.0,是
 tests/models/multimodal/test_cohere_asr.py,passed,,,,v0.32.0,
 tests/models/multimodal/test_conformer_encoder.py,passed,,,,v0.32.0,
-tests/models/multimodal/test_openpangu_vl.py,passed,,,,v0.32.0,
+tests/models/multimodal/test_openpangu_vl.py,passed,,,,v0.32.0,是
 tests/models/quantization/test_mimo_v2_qkv_shard.py,passed,,,,v0.32.0,
 tests/models/quantization/test_mimo_v2_w4a16_routing.py,passed,,,,v0.32.0,
 tests/models/qwen4_exp/test_qsa_prepare.py,skipped,"全部 skipped：16 skipped（skipif not is_cuda() or not HAS_TRITON，reason=""QSA kernels require CUDA and Triton""）",QSA prepare kernel 只在 CUDA 上跑。,无法执行-后端,v0.32.0,
@@ -230,16 +230,16 @@ tests/v1/attention/test_rocm_aiter_mla_dcp_cprr.py,unknown,AssertionError: Torch
 tests/v1/attention/test_rocm_aiter_mla_dcp_cprr_numerics.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
 tests/v1/attention/test_rocm_aiter_triton_sparse_mla.py,skipped,"全部 skipped：10 skipped（skipif not current_platform.is_rocm()，reason=""ROCm-only aiter path""）",aiter 稀疏 MLA 路径，只在 ROCm 上运行。,无法执行-后端,v0.32.0,
 tests/v1/attention/test_rocm_glm5next_sparse.py,unknown,AssertionError: Torch not compiled with CUDA enabled,用例依赖 CUDA/ROCm 专用算子，Ascend 镜像中 torch 未编译 CUDA 支持，无法执行,无法执行-后端,v0.32.0,
-tests/v1/attention/test_rocm_paged_mqa_context_lens.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
+tests/v1/attention/test_rocm_paged_mqa_context_lens.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,是
 tests/v1/attention/test_rocm_paged_mxfp4_indexer_plan.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
 tests/v1/attention/test_sparse_indexer_decode_seq_lens.py,passed,,,,v0.32.0,
 tests/v1/attention/test_sparse_mla_kv_cache_layout.py,passed,,,,v0.32.0,
 tests/v1/attention/test_triton_attn_metadata_builder.py,passed,,,,v0.32.0,
 tests/v1/attention/test_vit_attn_wrappers.py,passed,,,,v0.32.0,
 tests/v1/core/prefix_cache/test_hybrid_prefix_cache_hit_rate.py,passed,,,,v0.32.0,
-tests/v1/core/prefix_cache/test_mamba_eagle_resume_checkpoint.py,unknown,FAILED tests/v1/core/prefix_cache/test_mamba_eagle_resume_checkpoint.py::test_sibling_resumes_from_the_observed_junction - AttributeError: 'types.SimpleNamespace' object has no attribute 'vllm_config',types.SimpleNamespace 缺少 vllm_config 属性，用例桩对象不完整,无法执行-用例,v0.32.0,
+tests/v1/core/prefix_cache/test_mamba_eagle_resume_checkpoint.py,unknown,FAILED tests/v1/core/prefix_cache/test_mamba_eagle_resume_checkpoint.py::test_sibling_resumes_from_the_observed_junction - AttributeError: 'types.SimpleNamespace' object has no attribute 'vllm_config',types.SimpleNamespace 缺少 vllm_config 属性，用例桩对象不完整,无法执行-用例,v0.32.0,是
 tests/v1/core/test_prefix_replay.py,passed,,,,v0.32.0,
-tests/v1/determinism/test_lora_shrink_batch_invariant.py,skipped,"全部 skipped：6 skipped（skipif skip_if_not_cuda_alike，reason=""CUDA-like device only""）",LoRA shrink 批量不变性只在 CUDA/ROCm 上跑。,无法执行-后端,v0.32.0,
+tests/v1/determinism/test_lora_shrink_batch_invariant.py,skipped,"全部 skipped：6 skipped（skipif skip_if_not_cuda_alike，reason=""CUDA-like device only""）",LoRA shrink 批量不变性只在 CUDA/ROCm 上跑。,无法执行-后端,v0.32.0,是
 tests/v1/determinism/test_mx_linear_batch_invariant.py,skipped,"全部 skipped：14 skipped（skipif requires_mx (ROCm CDNA)，reason=""ROCm native MX linear""）",ROCm 原生 MX linear kernel 用例。,无法执行-后端,v0.32.0,
 tests/v1/determinism/test_xpu_batch_invariant_ut.py,skipped,"全部 skipped：28 skipped（skipif not current_platform.is_xpu()，reason=""XPU batch-invariance tests""）",XPU 专用用例，NPU 上全部跳过。,无法执行-后端,v0.32.0,
 tests/v1/e2e/general/test_async_scheduling_accuracy.py,failed,AssertionError: preemption test had no preemptions（assert 0 > 0）；test_with_eagle3_spec_decoding 报 OSError: You are trying to access a gated repo.,test_without_spec_decoding 与 test_with_ngram_gpu_spec_decoding 断言异步调度下应发生抢占但实际 0 次，属调度行为差异；eagle3 用例是 gated repo 无权限（无法执行-权限），同文件其余 24 passed。,,v0.32.0,
@@ -276,9 +276,9 @@ tests/v1/kv_connector/nixl_integration/test_accuracy_rocm.py,skipped,"全部 ski
 tests/v1/kv_connector/unit/test_hisparse_connector.py,passed,,,,v0.32.0,
 tests/v1/kv_connector/unit/test_hisparse_stats.py,passed,,,,v0.32.0,
 tests/v1/kv_connector/unit/test_mooncake_store_layout.py,passed,,,,v0.32.0,
-tests/v1/kv_connector/unit/test_moriio_hma_scheduler.py,passed,,,,v0.32.0,
-tests/v1/kv_connector/unit/test_moriio_transfer_completion.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
-tests/v1/kv_connector/unit/test_moriio_write_done_routing.py,passed,,,,v0.32.0,
+tests/v1/kv_connector/unit/test_moriio_hma_scheduler.py,passed,,,,v0.32.0,是
+tests/v1/kv_connector/unit/test_moriio_transfer_completion.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,是
+tests/v1/kv_connector/unit/test_moriio_write_done_routing.py,passed,,,,v0.32.0,是
 tests/v1/kv_connector/unit/test_simple_cpu_offload_connector.py,passed,,,,v0.32.0,
 tests/v1/kv_connector/unit/test_simple_cpu_offload_metrics.py,passed,,,,v0.32.0,
 tests/v1/kv_offload/tiering/test_backpressure.py,passed,,,,v0.32.0,

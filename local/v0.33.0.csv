@@ -51,7 +51,7 @@ tests/kernels/test_fused_qknorm_rope_cache.py,skipped,Step-5 kernel 仅支持 CU
 tests/kernels/test_ll_fp32w_gemm.py,skipped,要求 SM90+ 且需要 cuteDSL/CUTLASS,要求 SM90+ 且需要 cuteDSL/CUTLASS,无法执行-后端,v0.33.0,
 tests/kernels/test_muse_spark_router_bf16x3.py,skipped,要求 ROCm GPU,要求 ROCm GPU,无法执行-后端,v0.33.0,
 tests/lora/test_trtllm_mxfp4_lora_moe.py,skipped,要求 SM100 与 FlashInfer TRT-LLM fused MoE,要求 SM100 与 FlashInfer TRT-LLM fused MoE,无法执行-后端,v0.33.0,
-tests/model_executor/model_loader/test_deepseek_v32_weight_loading.py,skipped,测的是 CUDA 版 deepseek_v32 loader,测的是 CUDA 版 deepseek_v32 loader,无法执行-后端,v0.33.0,
+tests/model_executor/model_loader/test_deepseek_v32_weight_loading.py,skipped,测的是 CUDA 版 deepseek_v32 loader,测的是 CUDA 版 deepseek_v32 loader,无法执行-后端,v0.33.0,是
 tests/model_executor/model_loader/test_expert_substitution.py,passed,,,,v0.33.0,
 tests/models/deepseek_v41/nvidia/specialized_decode/test_kernels.py,unknown,import cutlass,当前后端不使用 CUTLASS,无法执行-后端,v0.33.0,
 tests/models/deepseek_v41/nvidia/specialized_decode/test_layers.py,skipped,NVIDIA 专用路径，需要多卡与 flashinfer,NVIDIA 专用路径，需要多卡与 flashinfer,无法执行-后端,v0.33.0,
@@ -138,9 +138,9 @@ tests/v1/e2e/spec_decode/acceptance_rates/xpress/test_xpress.py,failed,"E   Asse
 tests/v1/fault_tolerance/test_engine_core_sentinel.py,passed,,,,v0.33.0,
 tests/v1/kv_connector/moriio_integration/test_write_dummy_e2e_rocm.py,skipped,MoRIIO 需要 ROCm + MoRI 双卡,MoRIIO 需要 ROCm + MoRI 双卡,无法执行-后端,v0.33.0,
 tests/v1/kv_connector/unit/test_mooncake_proxy.py,passed,,,,v0.33.0,
-tests/v1/kv_connector/unit/test_moriio_hetero_tp_write.py,passed,,,,v0.33.0,
-tests/v1/kv_connector/unit/test_moriio_read_tp.py,passed,,,,v0.33.0,
-tests/v1/kv_connector/unit/test_moriio_tp_mapping.py,passed,,,,v0.33.0,
+tests/v1/kv_connector/unit/test_moriio_hetero_tp_write.py,passed,,,,v0.33.0,是
+tests/v1/kv_connector/unit/test_moriio_read_tp.py,passed,,,,v0.33.0,是
+tests/v1/kv_connector/unit/test_moriio_tp_mapping.py,passed,,,,v0.33.0,是
 tests/v1/kv_connector/unit/test_umbp_async_lookup.py,skipped,UMBP 仅在 ROCm + mori 下可用,UMBP 仅在 ROCm + mori 下可用,无法执行-后端,v0.33.0,
 tests/v1/kv_connector/unit/test_umbp_core.py,skipped,UMBP 仅在 ROCm + mori 下可用,UMBP 仅在 ROCm + mori 下可用,无法执行-后端,v0.33.0,
 tests/v1/kv_connector/unit/test_umbp_events.py,skipped,UMBP 仅在 ROCm + mori 下可用,UMBP 仅在 ROCm + mori 下可用,无法执行-后端,v0.33.0,

@@ -29,7 +29,7 @@ tests/kernels/mamba/test_gdn_chunked_rocm.py,skipped,SKIPPED: rdna35_gdn_chunked
 tests/kernels/mamba/test_replayssm_plan.py,skipped,SKIPPED: Triton GPU kernel,上游用例的跳过条件为「Triton GPU kernel」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
 tests/kernels/moe/test_lut_b_moe.py,passed,,,,v0.34.0,
 tests/kernels/moe/test_mori_epv2_prepare_finalize.py,passed,,,,v0.34.0,
-tests/kernels/quantization/test_k3_gfx942_int4_requant.py,skipped,SKIPPED: requires ROCm,上游用例的跳过条件为「requires ROCm」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
+tests/kernels/quantization/test_k3_gfx942_int4_requant.py,skipped,SKIPPED: requires ROCm,上游用例的跳过条件为「requires ROCm」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,是
 tests/kernels/test_minimax_m3_dspark_draft.py,skipped,SKIPPED: could not import 'flashinfer.norm': No module named 'flashinfer',上游用例依赖可选组件 flashinfer，当前镜像未安装，用例主动跳过。[环境]，非缺陷。,无法执行-依赖,v0.34.0,
 tests/model_executor/layers/test_lmhead_skinny_gemm_guard.py,skipped,SKIPPED: GEMM kernels run on GPU,上游用例的跳过条件为「GEMM kernels run on GPU」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
 tests/model_executor/model_loader/test_direct_reload.py,passed,,,,v0.34.0,
