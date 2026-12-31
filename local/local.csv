@@ -74,7 +74,7 @@ tests/distributed/test_ray_v2_executor_e2e.py,unknown,timeout: the monitored com
 tests/distributed/test_rocm_aiter_custom_ar.py,unknown,需要 AMD ROCm 多卡集合通信（AITER），昇腾环境不可用,用例需要 AMD ROCm AITER 多卡集合通信，Ascend 不支持。[vllm 上游]，非缺陷,无法执行-后端,,
 tests/distributed/test_rocm_quick_reduce.py,unknown,需要 AMD ROCm 多卡集合通信（AITER），昇腾环境不可用,用例需要 AMD ROCm AITER 多卡集合通信，Ascend 不支持。[vllm 上游]，非缺陷,无法执行-后端,,
 tests/distributed/test_same_node.py,unknown,需要多卡分布式环境（StatelessProcessGroup 多 rank），单机 8 卡不可用,需要多机或多 rank 的分布式拓扑（Ray/StatelessProcessGroup/PP group），本机单机 8 卡无法建立。[环境]，非缺陷,无法执行-环境,,
-tests/distributed/test_sharded_rdt_plan.py,passed,,,,,
+tests/distributed/test_sharded_rdt_plan.py,passed,,,,,是
 tests/distributed/test_sharded_rdt_producer.py,failed,"3 warnings, 1 error in 1.41s | ValueError: Invalid tensor transport NIXL, must be one of ['OBJECT_STORE', 'NCCL', 'GLOO'].",NIXL 传输后端不可用。[环境]，非缺陷,无法执行-后端,,
 tests/distributed/test_sharded_rdt_trainer.py,failed,"3 warnings, 1 error in 1.58s | ValueError: Invalid tensor transport NIXL, must be one of ['OBJECT_STORE', 'NCCL', 'GLOO'].",NIXL 传输后端不可用。[环境]，非缺陷,无法执行-后端,,
 tests/distributed/test_shm_broadcast.py,passed,,,,,
@@ -85,49 +85,49 @@ tests/distributed/test_torchrun_example_moe.py,failed,"ValueError: Error initial
 tests/distributed/test_utils.py,unknown,timeout: the monitored command dumped core,多卡集合通信用例执行中 pytest 进程 core dump（timeout: the monitored command dumped core），单机通信环境无法完成。[环境]，非缺陷,无法执行-环境,,
 tests/distributed/test_weight_transfer.py,unknown,timeout: the monitored command dumped core,多卡集合通信用例执行中 pytest 进程 core dump（timeout: the monitored command dumped core），单机通信环境无法完成。[环境]，非缺陷,无法执行-环境,,
 tests/engine/test_arg_utils.py,failed,"2 failed, 115 passed, 4 warnings in 92.90s (0:01:32) | AssertionError: assert None == AttentionBackendEnum.FLASH_ATTN；assert 1 == 5（visible_device_id_to_physical_device_id(1)）",用例按 CUDA 语义断言默认 attention backend 为 FLASH_ATTN、visible_device_id_to_physical_device_id(1)==5，NPU 上分别为 None 和 1。[vllm 上游]，非缺陷,无法执行-用例,,
-tests/entrypoints/cohere/test_chat_v2.py,passed,,,,,
-tests/entrypoints/launchers/api_server/test_api_server_process_manager.py,passed,,,,,
-tests/entrypoints/launchers/api_server/test_multi_api_servers.py,passed,,,,,
-tests/entrypoints/launchers/test_dp_supervisor.py,passed,,,,,
-tests/entrypoints/launchers/test_ssl_cert_refresher.py,passed,,,,,
-tests/entrypoints/llm/test_accuracy.py,failed,"1 failed, 2 passed, 4 warnings in 385.28s (0:06:25) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b121c3b-10d7ea44332098342a7be744;9ee9f8a1-5123-4bfb-95ff-6a3773b39120)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
-tests/entrypoints/llm/test_chat.py,failed,"2 passed, 4 warnings, 5 errors in 150.79s (0:02:30) | OSError: You are trying to access a gated repo.",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
-tests/entrypoints/llm/test_generate.py,passed,,,,,
-tests/entrypoints/llm/test_gpu_utilization.py,passed,,,,,
-tests/entrypoints/llm/test_struct_output_generate.py,failed,"4 failed, 15 passed, 2 skipped, 4 warnings in 1188.64s (0:19:48) | OSError: You are trying to access a gated repo.",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 4 个失败子用例）,无法执行-权限,,
-tests/entrypoints/multimodal/llm/test_mm_cache_external_injection.py,passed,,,,,
-tests/entrypoints/multimodal/llm/test_mm_cache_stats.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_audio.py,failed,"4 warnings, 10 errors in 27.76s | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1222bc-7be4d8de7ffbe1d1174198ba;0ec20780-97ee-4b22-b030-f3e1f3b334b7)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
-tests/entrypoints/openai/chat_completion/test_enable_force_include_usage.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_extra_content_fields.py,failed,"4 warnings, 2 errors in 8.24s | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1222f6-5d197f192ba1c7f1277009c7;ac6de4d6-297f-4aa1-a3f6-d556d6c02e2a)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
-tests/entrypoints/openai/chat_completion/test_serving_chat.py,failed,"212 passed, 10 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,
-tests/entrypoints/openai/completion/test_completion.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT（仅支持 FLOAT16/BFLOAT16/INT8）；Qwen3-0.6B dtype=torch.float32","[#24076] Qwen3-0.6B 以 float32 运行，reshape_and_cache（device_op.py:311）把 float32 key 传给 npu_scatter_pa_kv_cache，算子仅支持 fp16/bf16/int8，EngineCore 崩溃导致 completion 接口大面积 500（19 failed, 6 passed）。[vllm-ascend]，缺陷。",,,
-tests/entrypoints/openai/completion/test_tensorizer_entrypoint.py,failed,"4 warnings, 1 error in 90.93s (0:01:30) | Exception: Call to collective_rpc method failed: GPUWorker.save_tensorized_model is not validated on Ascend.",该 RPC/功能未在昇腾上验证，接口直接抛错。[vllm-ascend]，非缺陷,无法执行-后端,,
-tests/entrypoints/openai/responses/test_harmony.py,failed,"2 skipped, 1 xfailed, 4 warnings, 37 errors in 2.60s | AssertionError: Harmony tests require gpt_oss package to be installed",缺少 gpt_oss 包，harmony 用例无法执行。[vllm 上游]，非缺陷,无法执行-依赖,,
-tests/entrypoints/openai/responses/test_mcp_tools.py,failed,"6 passed, 3 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,
-tests/entrypoints/openai/responses/test_parsable_context.py,failed,"1 xfailed, 4 warnings, 4 errors in 1.04s | AssertionError: Harmony tests require gpt_oss package to be installed",缺少 gpt_oss 包，harmony 用例无法执行。[vllm 上游]，非缺陷,无法执行-依赖,,
-tests/entrypoints/openai/test_openai_schema.py,failed,"4 warnings, 1 error in 0.59s | ImportError: cannot import name 'GenerationMode' from 'schemathesis' (/usr/local/python3.12.13/lib/python3.12/site-packages/schemathesis/__init__.py). Did you mean: 'generation'?",schemathesis 版本接口变更，缺 GenerationMode。[环境]，非缺陷,无法执行-依赖,,
-tests/entrypoints/pooling/classify/test_online.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT；Qwen2.5-1.5B-apeach dtype=torch.float32","[#24076] Qwen2.5-1.5B-apeach（float32）在 reshape_and_cache 把 float32 key 传给 npu_scatter_pa_kv_cache 触发 161002，classify 服务引擎崩溃（16 failed, 1 passed）。[vllm-ascend]，缺陷。",,,
-tests/entrypoints/pooling/reward/test_token_reward_online.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_cross_encoder_online.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_late_interaction_offline_vision.py,failed,3 errors | ValueError: No common block size for 16 (CUSTOM: [128]) | Setting kv cache block size to 128 for CUSTOM backend(s),CUSTOM KV cache 后端把 block_size 固定为 128，用例请求 16，vLLM 找不到公共 block size，vidore/colpali-v1.3-hf 的 3 个 setup 全部失败。[vllm-ascend]，缺陷。,无法执行-后端,,
-tests/entrypoints/pooling/scoring/test_late_interaction_online.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_late_interaction_online_vision.py,passed,,,,,
-tests/entrypoints/pooling/token_classify/test_online.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT；Qwen2.5-1.5B-apeach dtype=torch.float32",[#24076] 同上，float32 key → scatter 161002，引擎崩溃；“不支持 pooling”用例本应返回 400 实际拿到 500（5 failed）。[vllm-ascend]，缺陷。,,,
-tests/entrypoints/scale_out/derender/test_derender.py,failed,"105 passed, 7 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,
-tests/entrypoints/serve/exception_handling/test_error_sanitization.py,passed,,,,,
-tests/entrypoints/serve/exception_handling/test_http_status_metrics.py,passed,,,,,
-tests/entrypoints/serve/instrumentator/test_uds.py,passed,,,,,
-tests/entrypoints/serve/middleware/test_optional_middleware.py,passed,,,,,
-tests/entrypoints/speech_to_text/correctness/test_transcription_api_correctness.py,failed,"2 failed, 2 passed, 4 warnings in 587.77s (0:09:47) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b15fb3b-59ac5aee342f11ee2b535c70;3eae41e7-29a6-4dae-8563-01d5a37d2d2d)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 2 个失败子用例）,无法执行-权限,,
-tests/entrypoints/speech_to_text/realtime/test_realtime_validation.py,failed,NotImplementedError: <class 'vllm_ascend.attention.attention_v1.AscendAttentionBackend'> is not yet supported,AscendAttentionBackend 尚未被该特性支持（NotImplementedError）。[vllm-ascend]，非缺陷,无法执行-后端,,
-tests/entrypoints/speech_to_text/transcription/test_enable_force_include_usage.py,passed,,,,,
-tests/entrypoints/speech_to_text/transcription/test_transcription_validation.py,failed,RuntimeError: cos_:StructKernelNpuOpApi_28.cpp:34 call aclnnInplaceCos failed 161002（EZ1001 selfRef DT_INT64）| aclnnFlashAttentionScore tiling 失败,"[#11627] RuntimeError: cos_:../third_party/op-plugin/op_plugin/ops/opapi/StructKernelNpuOpApi.cpp:1005 NPU function error: call aclnnInplaceCos failed, error code is 161002；cos_ 作用于 int64 张量（EZ1001 selfRef DT_INT64，仅支持浮点）→ 161002，另有 aclnnFlashAttentionScore tiling 失败、fused_kda_gate() lower_bound 接口不兼容、gated 模型 403。[vllm-ascend]，缺陷",,,
-tests/entrypoints/speech_to_text/transcription/test_transcription_validation_whisper.py,passed,,,,,
-tests/entrypoints/speech_to_text/translation/test_translation_validation.py,failed,"2 failed, 7 passed, 9 warnings, 6 errors in 478.30s (0:07:58) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1224fa-2635415e1f8624402964be43;5fa22c15-7e15-4707-bccb-28e421f6e4a4)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 2 个失败子用例）,无法执行-权限,,
-tests/entrypoints/tool_parsers/test_granite4_tool_parser.py,passed,,,,,
-tests/entrypoints/tool_parsers/test_hermes_tool_parser.py,failed,"4 passed, 4 warnings, 4 errors in 154.62s (0:02:34) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b122527-792770e17088f3ba15a1b66a;1c482b9d-c723-4b52-bacb-cd4a3b898eff)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
-tests/entrypoints/tool_parsers/test_openai_tool_parser.py,failed,7 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu,用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,
+tests/entrypoints/cohere/test_chat_v2.py,passed,,,,,是
+tests/entrypoints/launchers/api_server/test_api_server_process_manager.py,passed,,,,,是
+tests/entrypoints/launchers/api_server/test_multi_api_servers.py,passed,,,,,是
+tests/entrypoints/launchers/test_dp_supervisor.py,passed,,,,,是
+tests/entrypoints/launchers/test_ssl_cert_refresher.py,passed,,,,,是
+tests/entrypoints/llm/test_accuracy.py,failed,"1 failed, 2 passed, 4 warnings in 385.28s (0:06:25) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b121c3b-10d7ea44332098342a7be744;9ee9f8a1-5123-4bfb-95ff-6a3773b39120)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,是
+tests/entrypoints/llm/test_chat.py,failed,"2 passed, 4 warnings, 5 errors in 150.79s (0:02:30) | OSError: You are trying to access a gated repo.",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,是
+tests/entrypoints/llm/test_generate.py,passed,,,,,是
+tests/entrypoints/llm/test_gpu_utilization.py,passed,,,,,是
+tests/entrypoints/llm/test_struct_output_generate.py,failed,"4 failed, 15 passed, 2 skipped, 4 warnings in 1188.64s (0:19:48) | OSError: You are trying to access a gated repo.",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 4 个失败子用例）,无法执行-权限,,是
+tests/entrypoints/multimodal/llm/test_mm_cache_external_injection.py,passed,,,,,是
+tests/entrypoints/multimodal/llm/test_mm_cache_stats.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_audio.py,failed,"4 warnings, 10 errors in 27.76s | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1222bc-7be4d8de7ffbe1d1174198ba;0ec20780-97ee-4b22-b030-f3e1f3b334b7)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,是
+tests/entrypoints/openai/chat_completion/test_enable_force_include_usage.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_extra_content_fields.py,failed,"4 warnings, 2 errors in 8.24s | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1222f6-5d197f192ba1c7f1277009c7;ac6de4d6-297f-4aa1-a3f6-d556d6c02e2a)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,是
+tests/entrypoints/openai/chat_completion/test_serving_chat.py,failed,"212 passed, 10 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,是
+tests/entrypoints/openai/completion/test_completion.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT（仅支持 FLOAT16/BFLOAT16/INT8）；Qwen3-0.6B dtype=torch.float32","[#24076] Qwen3-0.6B 以 float32 运行，reshape_and_cache（device_op.py:311）把 float32 key 传给 npu_scatter_pa_kv_cache，算子仅支持 fp16/bf16/int8，EngineCore 崩溃导致 completion 接口大面积 500（19 failed, 6 passed）。[vllm-ascend]，缺陷。",,,是
+tests/entrypoints/openai/completion/test_tensorizer_entrypoint.py,failed,"4 warnings, 1 error in 90.93s (0:01:30) | Exception: Call to collective_rpc method failed: GPUWorker.save_tensorized_model is not validated on Ascend.",该 RPC/功能未在昇腾上验证，接口直接抛错。[vllm-ascend]，非缺陷,无法执行-后端,,是
+tests/entrypoints/openai/responses/test_harmony.py,failed,"2 skipped, 1 xfailed, 4 warnings, 37 errors in 2.60s | AssertionError: Harmony tests require gpt_oss package to be installed",缺少 gpt_oss 包，harmony 用例无法执行。[vllm 上游]，非缺陷,无法执行-依赖,,是
+tests/entrypoints/openai/responses/test_mcp_tools.py,failed,"6 passed, 3 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,是
+tests/entrypoints/openai/responses/test_parsable_context.py,failed,"1 xfailed, 4 warnings, 4 errors in 1.04s | AssertionError: Harmony tests require gpt_oss package to be installed",缺少 gpt_oss 包，harmony 用例无法执行。[vllm 上游]，非缺陷,无法执行-依赖,,是
+tests/entrypoints/openai/test_openai_schema.py,failed,"4 warnings, 1 error in 0.59s | ImportError: cannot import name 'GenerationMode' from 'schemathesis' (/usr/local/python3.12.13/lib/python3.12/site-packages/schemathesis/__init__.py). Did you mean: 'generation'?",schemathesis 版本接口变更，缺 GenerationMode。[环境]，非缺陷,无法执行-依赖,,是
+tests/entrypoints/pooling/classify/test_online.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT；Qwen2.5-1.5B-apeach dtype=torch.float32","[#24076] Qwen2.5-1.5B-apeach（float32）在 reshape_and_cache 把 float32 key 传给 npu_scatter_pa_kv_cache 触发 161002，classify 服务引擎崩溃（16 failed, 1 passed）。[vllm-ascend]，缺陷。",,,是
+tests/entrypoints/pooling/reward/test_token_reward_online.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_cross_encoder_online.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_late_interaction_offline_vision.py,failed,3 errors | ValueError: No common block size for 16 (CUSTOM: [128]) | Setting kv cache block size to 128 for CUSTOM backend(s),CUSTOM KV cache 后端把 block_size 固定为 128，用例请求 16，vLLM 找不到公共 block size，vidore/colpali-v1.3-hf 的 3 个 setup 全部失败。[vllm-ascend]，缺陷。,无法执行-后端,,是
+tests/entrypoints/pooling/scoring/test_late_interaction_online.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_late_interaction_online_vision.py,passed,,,,,是
+tests/entrypoints/pooling/token_classify/test_online.py,failed,"RuntimeError: npu_scatter_pa_kv_cache ... aclnnScatterPaKvCache failed, error code 161002；EZ0020 key dtype DT_FLOAT；Qwen2.5-1.5B-apeach dtype=torch.float32",[#24076] 同上，float32 key → scatter 161002，引擎崩溃；“不支持 pooling”用例本应返回 400 实际拿到 500（5 failed）。[vllm-ascend]，缺陷。,,,是
+tests/entrypoints/scale_out/derender/test_derender.py,failed,"105 passed, 7 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu",用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,是
+tests/entrypoints/serve/exception_handling/test_error_sanitization.py,passed,,,,,是
+tests/entrypoints/serve/exception_handling/test_http_status_metrics.py,passed,,,,,是
+tests/entrypoints/serve/instrumentator/test_uds.py,passed,,,,,是
+tests/entrypoints/serve/middleware/test_optional_middleware.py,passed,,,,,是
+tests/entrypoints/speech_to_text/correctness/test_transcription_api_correctness.py,failed,"2 failed, 2 passed, 4 warnings in 587.77s (0:09:47) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b15fb3b-59ac5aee342f11ee2b535c70;3eae41e7-29a6-4dae-8563-01d5a37d2d2d)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 2 个失败子用例）,无法执行-权限,,是
+tests/entrypoints/speech_to_text/realtime/test_realtime_validation.py,failed,NotImplementedError: <class 'vllm_ascend.attention.attention_v1.AscendAttentionBackend'> is not yet supported,AscendAttentionBackend 尚未被该特性支持（NotImplementedError）。[vllm-ascend]，非缺陷,无法执行-后端,,是
+tests/entrypoints/speech_to_text/transcription/test_enable_force_include_usage.py,passed,,,,,是
+tests/entrypoints/speech_to_text/transcription/test_transcription_validation.py,failed,RuntimeError: cos_:StructKernelNpuOpApi_28.cpp:34 call aclnnInplaceCos failed 161002（EZ1001 selfRef DT_INT64）| aclnnFlashAttentionScore tiling 失败,"[#11627] RuntimeError: cos_:../third_party/op-plugin/op_plugin/ops/opapi/StructKernelNpuOpApi.cpp:1005 NPU function error: call aclnnInplaceCos failed, error code is 161002；cos_ 作用于 int64 张量（EZ1001 selfRef DT_INT64，仅支持浮点）→ 161002，另有 aclnnFlashAttentionScore tiling 失败、fused_kda_gate() lower_bound 接口不兼容、gated 模型 403。[vllm-ascend]，缺陷",,,是
+tests/entrypoints/speech_to_text/transcription/test_transcription_validation_whisper.py,passed,,,,,是
+tests/entrypoints/speech_to_text/translation/test_translation_validation.py,failed,"2 failed, 7 passed, 9 warnings, 6 errors in 478.30s (0:07:58) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1224fa-2635415e1f8624402964be43;5fa22c15-7e15-4707-bccb-28e421f6e4a4)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷（该文件共 2 个失败子用例）,无法执行-权限,,是
+tests/entrypoints/tool_parsers/test_granite4_tool_parser.py,passed,,,,,是
+tests/entrypoints/tool_parsers/test_hermes_tool_parser.py,failed,"4 passed, 4 warnings, 4 errors in 154.62s (0:02:34) | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b122527-792770e17088f3ba15a1b66a;1c482b9d-c723-4b52-bacb-cd4a3b898eff)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,是
+tests/entrypoints/tool_parsers/test_openai_tool_parser.py,failed,7 errors | pydantic ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu,用例使用 gpt_oss_mxfp4 量化模型，vllm-ascend ModelConfig 校验直接拒绝（gpt_oss_mxfp4 quantization is currently not supported in npu）。[vllm-ascend]，非缺陷。,无法执行-后端,,是
 tests/evals/gpt_oss/test_gpqa_correctness.py,unknown,pytest usage error,pytest 启动/收集参数错误，多为缺可选依赖（如 evalscope）。[环境]，非缺陷,无法执行-依赖,,
 tests/evals/gsm8k/test_gsm8k_correctness.py,failed,NotImplementedError: Native block-wise FP8 checkpoints run on Ascend 950 only；aclnnDynamicQuantV2 161002（y DT_FLOAT8_E4M3FN 不支持，只支持 INT4/INT8/INT32）,NPU 仅支持特定 FP8/量化格式（block-wise FP8 需 Ascend 950），且动态量化输出 FP8 时 aclnnDynamicQuantV2 报 161002（只支持 int4/int8/int32）。[vllm-ascend]，非缺陷,无法执行-后端,,
 tests/evals/gsm8k/test_gsm8k_offloading.py,skipped,SKIPPED × 1：Requires CUDA or ROCm（1 个）,用例限定 CUDA/ROCm 等非昇腾后端（Requires CUDA or ROCm）。[vllm 上游]，非缺陷,无法执行-后端,,
@@ -522,11 +522,11 @@ tests/tokenizers_/test_detokenize.py,failed,"OSError: You are trying to access a
 tests/tool_parsers/test_glm47_moe_tool_parser.py,passed,,,,,
 tests/tool_parsers/test_glm4_moe_tool_parser.py,passed,,,,,
 tests/tool_parsers/test_minimax_m3_tool_parser.py,passed,,,,,
-tests/tool_use/mistral/test_mistral_tool_calls.py,failed,NotImplementedError: vLLM Ascend serves native FP8 checkpoints only when ... weight_block_size ...（ministral-3b，7 errors）,ministral-3b 为原生 FP8 且 scales 非按权重块存储，昇腾不支持；其余 6 条通过。[vllm-ascend]，非缺陷。,无法执行-后端,,
-tests/tool_use/test_chat_completions.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,
-tests/tool_use/test_muse_glimmer_parse_delta.py,skipped,SKIPPED × 5：MuseGlimmer checkpoint not found at（5 个）,缺少用例要求的依赖/算子包（MuseGlimmer checkpoint not found at）。[vllm 上游]，非缺陷,无法执行-依赖,,
-tests/tool_use/test_parallel_tool_calls.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,
-tests/tool_use/test_tool_calls.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,
+tests/tool_use/mistral/test_mistral_tool_calls.py,failed,NotImplementedError: vLLM Ascend serves native FP8 checkpoints only when ... weight_block_size ...（ministral-3b，7 errors）,ministral-3b 为原生 FP8 且 scales 非按权重块存储，昇腾不支持；其余 6 条通过。[vllm-ascend]，非缺陷。,无法执行-后端,,是
+tests/tool_use/test_chat_completions.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,是
+tests/tool_use/test_muse_glimmer_parse_delta.py,skipped,SKIPPED × 5：MuseGlimmer checkpoint not found at（5 个）,缺少用例要求的依赖/算子包（MuseGlimmer checkpoint not found at）。[vllm 上游]，非缺陷,无法执行-依赖,,是
+tests/tool_use/test_parallel_tool_calls.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,是
+tests/tool_use/test_tool_calls.py,failed,GatedRepoError: 403 Client Error ... You are trying to access a gated repo（llama / llama3.2）,用例依赖 meta-llama 的 llama/llama3.2 gated 仓库，当前账号未获授权（403）。[环境]，非缺陷。,无法执行-权限,,是
 tests/transformers_utils/test_config.py,failed,"1 failed, 24 passed, 4 warnings in 35.25s | huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b123278-35f6f4f53ae32ea419827e5e;32d10489-446d-43ba-96f9-618cae0373c5)",所需模型为 gated 仓库，当前账号未获授权（403），无法下载。[vllm 上游]，非缺陷,无法执行-权限,,
 tests/utils_/test_argparse_utils.py,passed,,,,,
 tests/utils_/test_gpu_sync_debug.py,skipped,SKIPPED × 10：requires CUDA（10 个）,用例限定 CUDA/ROCm 等非昇腾后端（requires CUDA）。[vllm 上游]，非缺陷,无法执行-后端,,
@@ -633,7 +633,7 @@ tests/v1/kv_connector/unit/test_nixl_connector_hma.py,failed,"1 failed, 103 pass
 tests/v1/kv_connector/unit/test_nixl_rocm_gpu_mem_diag.py,skipped,SKIPPED × 2：ROCm platform required（2 个）,用例限定 CUDA/ROCm 等非昇腾后端（ROCm platform required）。[vllm 上游]，非缺陷,无法执行-后端,,
 tests/v1/kv_connector/unit/test_nixl_simple_cpu_offload.py,failed,"1 failed, 3 passed, 4 warnings in 17.48s | test_nixl_simple_cpu_offload.py::test_request_finished_no_async_save[fa_sw] | AttributeError: 'AscendHybridKVCacheCoordinator' object has no attribute 'group_block_sizes'",[#17831] AttributeError: 'AscendHybridKVCacheCoordinator' object has no attribute 'group_block_sizes'；AscendHybridKVCacheCoordinator 缺 group_block_sizes 方法，昇腾 KV cache 接口未同步上游。[vllm-ascend]，缺陷,,,
 tests/v1/kv_connector/unit/test_offloading_connector.py,failed,"6 failed, 4 skipped, 4 warnings in 90.66s (0:01:30) | test_offloading_connector.py::test_sleep_keeps_offloaded_blocks_unless_reset[True] | ValueError: 'block_size'=192 in kv_connector_extra_config must be a multiple of the GPU KV cache block size (128 tokens). Use 256 instead, or set 'blocks_per_chu",kv connector 配置的 block_size 不是昇腾 KV cache block（128）的整数倍，配置校验失败。[vllm 上游]，缺陷（该文件共 6 个失败子用例）,无法执行-后端,,
-tests/v1/kv_offload/cpu/test_gpu_worker.py,failed,"32 failed, 14 passed, 6 skipped, 4 warnings in 32.56s | test_gpu_worker.py::test_transfer[False-False-npu:0-0-4-256-64-1-512-3-Tr | AttributeError: '_OpNamespace' '_C_cache_ops' object has no attribute 'swap_blocks_batch'",kv-cache 算子 _C_cache_ops.swap_blocks_batch 在昇腾后端未提供；属 NPU 后端能力缺失。[vllm-ascend]，非缺陷（该文件共 32 个失败子用例）。,无法执行-后端,,
+tests/v1/kv_offload/cpu/test_gpu_worker.py,failed,"32 failed, 14 passed, 6 skipped, 4 warnings in 32.56s | test_gpu_worker.py::test_transfer[False-False-npu:0-0-4-256-64-1-512-3-Tr | AttributeError: '_OpNamespace' '_C_cache_ops' object has no attribute 'swap_blocks_batch'",kv-cache 算子 _C_cache_ops.swap_blocks_batch 在昇腾后端未提供；属 NPU 后端能力缺失。[vllm-ascend]，非缺陷（该文件共 32 个失败子用例）。,无法执行-后端,,是
 tests/v1/kv_offload/cpu/test_shared_offload_region.py,passed,,,,,
 tests/v1/kv_offload/cpu/test_swap_blocks_batch.py,skipped,SKIPPED × 2：swap_blocks_batch requires CUDA or ROCm（2 个）,用例限定 CUDA/ROCm 等非昇腾后端（swap_blocks_batch requires CUDA or ROCm）。[vllm 上游]，非缺陷,无法执行-后端,,
 tests/v1/kv_offload/cpu/test_swap_blocks_triton.py,skipped,SKIPPED × 1：Triton swap fast path requires CUDA（1 个）,用例限定 CUDA/ROCm 等非昇腾后端（Triton swap fast path requires CUDA）。[vllm 上游]，非缺陷,无法执行-后端,,
@@ -717,154 +717,154 @@ tests/distributed/test_pipeline_partition.py,passed,,,,,
 tests/distributed/test_shm_buffer.py,passed,,,,,
 tests/distributed/test_shm_storage.py,passed,,,,,
 tests/engine/test_short_mm_context.py,passed,,,,,
-tests/entrypoints/anthropic/test_anthropic_messages_conversion.py,passed,,,,,
-tests/entrypoints/anthropic/test_messages.py,passed,,,,,
-tests/entrypoints/anthropic/test_protocol_exports.py,passed,,,,,
-tests/entrypoints/cohere/test_api_router.py,passed,,,,,
-tests/entrypoints/cohere/test_cohere_chat_message.py,passed,,,,,
-tests/entrypoints/cohere/test_protocol.py,passed,,,,,
-tests/entrypoints/cohere/test_registry_and_args.py,passed,,,,,
-tests/entrypoints/cohere/test_serving_conversion.py,passed,,,,,
-tests/entrypoints/cohere/test_serving_streaming.py,passed,,,,,
-tests/entrypoints/generate/generative_scoring/test_generative_scoring.py,passed,,,,,
-tests/entrypoints/generate/generative_scoring/test_generative_scoring_e2e.py,passed,,,,,
-tests/entrypoints/launchers/test_launch_cli.py,unknown,AssertionError: assert 'captured stdout' in '',"5 项 CRIU 诊断用例用原生 caplog 捕获默认 propagate=False 的 vllm logger，caplog 为空导致断言失败，异常保留、清理和 restore 日志选择等前置断言均通过，并非 CRIU 实际执行失败。5 failed, 107 passed。[vllm 上游]，非缺陷。",无法执行-用例,,
-tests/entrypoints/launchers/test_run_batch.py,passed,,,,,
-tests/entrypoints/launchers/test_shutdown.py,passed,,,,,
-tests/entrypoints/llm/offline_mode/test_offline_mode.py,passed,,,,,
-tests/entrypoints/llm/test_collective_rpc.py,failed,"AssertionError: assert repr(llm) == f""LLM(model={model_name!r})""","[#24821] LLM repr contract check fails on NPU case failed: tests/entrypoints/llm/test_collective_rpc.py；NPU 环境下 LLM.__repr__ 返回值与上游约定的 `LLM(model='...')` 不一致，说明 vllm-ascend 侧改动了模型路径或 LLM 包装（子进程无 assertion rewriting，日志未打印实际 repr）。1 failed, 4 passed。[vllm-ascend]，缺陷。",,,
-tests/entrypoints/llm/test_prompt_validation.py,passed,,,,,
-tests/entrypoints/multimodal/llm/test_chat.py,passed,,,,,
-tests/entrypoints/multimodal/llm/test_mm_embeds_only.py,passed,,,,,
-tests/entrypoints/multimodal/llm/test_mm_processor_kwargs.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_audio_in_video.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_image_embeds.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_mixed_audio_embeds.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_mixed_image_embeds.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_default_mm_loras.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_video.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_vision.py,passed,,,,,
-tests/entrypoints/multimodal/openai/chat_completion/test_vision_embeds.py,failed,"ValueError: vLLM supports pooling tasks ['classify', 'embed', 'embed&token_classify', 'token_classify', 'token_embed'], but this model selects 'plugin'；RuntimeError: Server exited unexpectedly","Prithvi 模型 task=plugin，MRV2 的 PoolingRunner 不支持 plugin pooling task，EngineCore 初始化即失败；与 #21612 同根因。1 failed, 1 passed。[vllm-ascend]，缺陷。",,,
-tests/entrypoints/multimodal/openai/responses/test_image.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_batched_chat_completions.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat_completion.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat_completion_with_prompt_embeds.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat_echo.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat_error.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_chat_logit_bias_validation.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py,unknown,assert None is not None（tool_calls 为空，reasoning 已输出）,仅 watermarked+enable_thinking+tool_choice=auto+非流式 一组失败：reasoning 占满 max_tokens 未产出 tool_calls，其余 29 项通过，属模型采样波动。[vllm 上游]，非缺陷。,无法执行-用例,,
-tests/entrypoints/openai/chat_completion/test_include_reasoning.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_logprob_token_ids.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_non_object_body_validation.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_root_path.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_thinking_token_budget.py,passed,,,,,
-tests/entrypoints/openai/chat_completion/test_thinking_token_budget_validation.py,passed,,,,,
-tests/entrypoints/openai/completion/test_completion_error.py,passed,,,,,
-tests/entrypoints/openai/completion/test_completion_with_prompt_embeds.py,passed,,,,,
-tests/entrypoints/openai/completion/test_lora_resolvers.py,passed,,,,,
-tests/entrypoints/openai/completion/test_prompt_validation.py,passed,,,,,
-tests/entrypoints/openai/completion/test_token_in_token_out.py,passed,,,,,
-tests/entrypoints/openai/correctness/test_lmeval.py,passed,,,,,
-tests/entrypoints/openai/models/test_models.py,passed,,,,,
-tests/entrypoints/openai/parser/test_harmony_render_parity.py,passed,,,,,
-tests/entrypoints/openai/parser/test_harmony_utils.py,passed,,,,,
-tests/entrypoints/openai/responses/test_basic.py,passed,,,,,
-tests/entrypoints/openai/responses/test_errors.py,passed,,,,,
-tests/entrypoints/openai/responses/test_function_call.py,passed,,,,,
-tests/entrypoints/openai/responses/test_function_call_parsing.py,passed,,,,,
-tests/entrypoints/openai/responses/test_harmony_utils.py,passed,,,,,
-tests/entrypoints/openai/responses/test_namespace_tool_separator.py,passed,,,,,
-tests/entrypoints/openai/responses/test_parsable_context_unit.py,passed,,,,,
-tests/entrypoints/openai/responses/test_protocol.py,passed,,,,,
-tests/entrypoints/openai/responses/test_response_input_to_harmony.py,passed,,,,,
-tests/entrypoints/openai/responses/test_responses_utils.py,passed,,,,,
-tests/entrypoints/openai/responses/test_sampling_params.py,passed,,,,,
-tests/entrypoints/openai/responses/test_serving_responses.py,passed,,,,,
-tests/entrypoints/openai/responses/test_simple.py,passed,,,,,
-tests/entrypoints/openai/responses/test_stateful.py,passed,,,,,
-tests/entrypoints/openai/responses/test_streaming_events.py,passed,,,,,
-tests/entrypoints/openai/responses/test_structured_output.py,passed,,,,,
-tests/entrypoints/openai/test_chunked_prompt.py,passed,,,,,
-tests/entrypoints/openai/test_reasoning_enable_thinking.py,passed,,,,,
-tests/entrypoints/openai/test_render_parity.py,passed,,,,,
-tests/entrypoints/openai/test_render_token_offsets.py,passed,,,,,
-tests/entrypoints/openai/test_return_token_ids.py,passed,,,,,
-tests/entrypoints/openai/test_return_tokens_as_ids.py,passed,,,,,
-tests/entrypoints/openai/test_session_id.py,passed,,,,,
-tests/entrypoints/openai/test_stop_token_ids.py,passed,,,,,
-tests/entrypoints/openai/test_tool_calls_serialization.py,passed,,,,,
-tests/entrypoints/openai/test_tool_choice_content_none.py,passed,,,,,
-tests/entrypoints/pooling/basic/test_encode.py,passed,,,,,
-tests/entrypoints/pooling/basic/test_tiling_engine.py,passed,,,,,
-tests/entrypoints/pooling/basic/test_truncation.py,passed,,,,,
-tests/entrypoints/pooling/classify/test_offline.py,passed,,,,,
-tests/entrypoints/pooling/classify/test_online_vision.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_cohere_online.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_cohere_online_vision.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_cohere_openai_parity.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_correctness_mteb.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_io_processor.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_offline.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_online.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_online_dimensions.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_online_long_text.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_online_vision.py,passed,,,,,
-tests/entrypoints/pooling/embed/test_protocol.py,passed,,,,,
-tests/entrypoints/pooling/reward/test_token_reward_offline.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_bi_encoder_offline.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_bi_encoder_online.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_cross_encoder_correctness_mteb.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_cross_encoder_offline.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_cross_encoder_online_vision.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_io_processor_unit.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_jina_ranking_io_processor_unit.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_late_interaction_offline.py,passed,,,,,
-tests/entrypoints/pooling/scoring/test_utils.py,passed,,,,,
-tests/entrypoints/pooling/test_factories.py,passed,,,,,
-tests/entrypoints/pooling/test_io_processor.py,passed,,,,,
-tests/entrypoints/pooling/test_utils.py,passed,,,,,
-tests/entrypoints/pooling/token_classify/test_offline.py,passed,,,,,
-tests/entrypoints/pooling/token_embed/test_offline.py,failed,EZ0020: Parameter key of aclnnScatterPaKvCache has incorrect dtype DT_FLOAT；EngineDeadError,"[#24076] late chunking with float32 KV fails in npu_scatter_pa_kv_cache (DT_FLOAT unsupported) case failed: tests/entrypoints/pooling/token_embed/test_offline.py；test_late_chunking_recompute_cached_prefix_with_chunked_prefill 使用 float32 KV cache，scatter 收到 float32 key 报 161002 → EngineDeadError；其余 13 条通过（1 failed, 13 passed）。[vllm-ascend]，缺陷。",,,
-tests/entrypoints/pooling/token_embed/test_online.py,passed,,,,,
-tests/entrypoints/scale_out/derender/test_derender_parity.py,passed,,,,,
-tests/entrypoints/scale_out/derender/test_derender_stream.py,passed,,,,,
-tests/entrypoints/scale_out/render/test_launch_render.py,passed,,,,,
-tests/entrypoints/scale_out/render/test_render.py,unknown,pydantic_core.ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu,"setup 阶段 ModelConfig 直接拒绝 gpt_oss_mxfp4 量化，NPU 不支持该量化格式。52 passed, 1 error。[vllm-ascend]，非缺陷。",无法执行-后端,,
-tests/entrypoints/scale_out/render/test_render_multimodal.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_generate_stream.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_mm_serde.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_protocol.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_serving_multimodal_tokens.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_serving_tokens.py,passed,,,,,
-tests/entrypoints/scale_out/token_in_token_out/test_tokens_logprobs.py,passed,,,,,
-tests/entrypoints/serve/dev/rpc/test_collective_rpc.py,passed,,,,,
-tests/entrypoints/serve/exception_handling/test_validation_exception_handler.py,passed,,,,,
-tests/entrypoints/serve/instrumentator/test_basic.py,passed,,,,,
-tests/entrypoints/serve/instrumentator/test_metrics.py,unknown,AssertionError: vllm:iteration_tokens_total_sum expected value of 200 did not match found value 184.0,"[#20181] 184=100 prompt+84 generation，10 个请求实际生成 84 tokens，用例把 max_tokens 当作实际生成数。3 failed, 13 passed, 3 skipped。[vllm 上游]，非缺陷。",无法执行-用例,,
-tests/entrypoints/serve/instrumentator/test_orca_metrics.py,passed,,,,,
-tests/entrypoints/serve/lora/test_lora_adapters.py,passed,,,,,
-tests/entrypoints/serve/lora/test_serving_models.py,passed,,,,,
-tests/entrypoints/serve/middleware/test_authentication_middleware.py,passed,,,,,
-tests/entrypoints/serve/sagemaker/test_sagemaker_handler_overrides.py,passed,,,,,
-tests/entrypoints/serve/sagemaker/test_sagemaker_lora_adapters.py,passed,,,,,
-tests/entrypoints/serve/sagemaker/test_sagemaker_middleware_integration.py,passed,,,,,
-tests/entrypoints/serve/sagemaker/test_sagemaker_stateful_sessions.py,passed,,,,,
-tests/entrypoints/serve/tokenize/test_serving_tokenization.py,passed,,,,,
-tests/entrypoints/serve/tokenize/test_tokenization.py,passed,,,,,
-tests/entrypoints/serve/tokenize/test_tokenization_vlm.py,passed,,,,,
-tests/entrypoints/serve/tokenize/test_tokenize_then_chat_vlm.py,passed,,,,,
-tests/entrypoints/serve/utils/test_api_utils.py,passed,,,,,
-tests/entrypoints/serve/utils/test_fingerprint.py,passed,,,,,
-tests/entrypoints/serve/utils/test_request_logger.py,passed,,,,,
-tests/entrypoints/speech_to_text/test_speech_to_text_cancellation.py,passed,,,,,
-tests/entrypoints/speech_to_text/test_upload_size_limit.py,passed,,,,,
-tests/entrypoints/speech_to_text/transcription/test_chunk_timestamp_offset.py,passed,,,,,
-tests/entrypoints/speech_to_text/transcription/test_qwen3_asr_sanitize_prompt.py,passed,,,,,
-tests/entrypoints/speech_to_text/transcription/test_transcription_inter_chunk_spacing.py,passed,,,,,
-tests/entrypoints/unit_tests/test_context.py,passed,,,,,
-tests/entrypoints/unit_tests/test_non_object_body_validation.py,passed,,,,,
-tests/entrypoints/unit_tests/test_remote_vllm_server.py,passed,,,,,
+tests/entrypoints/anthropic/test_anthropic_messages_conversion.py,passed,,,,,是
+tests/entrypoints/anthropic/test_messages.py,passed,,,,,是
+tests/entrypoints/anthropic/test_protocol_exports.py,passed,,,,,是
+tests/entrypoints/cohere/test_api_router.py,passed,,,,,是
+tests/entrypoints/cohere/test_cohere_chat_message.py,passed,,,,,是
+tests/entrypoints/cohere/test_protocol.py,passed,,,,,是
+tests/entrypoints/cohere/test_registry_and_args.py,passed,,,,,是
+tests/entrypoints/cohere/test_serving_conversion.py,passed,,,,,是
+tests/entrypoints/cohere/test_serving_streaming.py,passed,,,,,是
+tests/entrypoints/generate/generative_scoring/test_generative_scoring.py,passed,,,,,是
+tests/entrypoints/generate/generative_scoring/test_generative_scoring_e2e.py,passed,,,,,是
+tests/entrypoints/launchers/test_launch_cli.py,unknown,AssertionError: assert 'captured stdout' in '',"5 项 CRIU 诊断用例用原生 caplog 捕获默认 propagate=False 的 vllm logger，caplog 为空导致断言失败，异常保留、清理和 restore 日志选择等前置断言均通过，并非 CRIU 实际执行失败。5 failed, 107 passed。[vllm 上游]，非缺陷。",无法执行-用例,,是
+tests/entrypoints/launchers/test_run_batch.py,passed,,,,,是
+tests/entrypoints/launchers/test_shutdown.py,passed,,,,,是
+tests/entrypoints/llm/offline_mode/test_offline_mode.py,passed,,,,,是
+tests/entrypoints/llm/test_collective_rpc.py,failed,"AssertionError: assert repr(llm) == f""LLM(model={model_name!r})""","[#24821] LLM repr contract check fails on NPU case failed: tests/entrypoints/llm/test_collective_rpc.py；NPU 环境下 LLM.__repr__ 返回值与上游约定的 `LLM(model='...')` 不一致，说明 vllm-ascend 侧改动了模型路径或 LLM 包装（子进程无 assertion rewriting，日志未打印实际 repr）。1 failed, 4 passed。[vllm-ascend]，缺陷。",,,是
+tests/entrypoints/llm/test_prompt_validation.py,passed,,,,,是
+tests/entrypoints/multimodal/llm/test_chat.py,passed,,,,,是
+tests/entrypoints/multimodal/llm/test_mm_embeds_only.py,passed,,,,,是
+tests/entrypoints/multimodal/llm/test_mm_processor_kwargs.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_audio_in_video.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_image_embeds.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_mixed_audio_embeds.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_chat_completion_with_mixed_image_embeds.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_default_mm_loras.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_video.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_vision.py,passed,,,,,是
+tests/entrypoints/multimodal/openai/chat_completion/test_vision_embeds.py,failed,"ValueError: vLLM supports pooling tasks ['classify', 'embed', 'embed&token_classify', 'token_classify', 'token_embed'], but this model selects 'plugin'；RuntimeError: Server exited unexpectedly","Prithvi 模型 task=plugin，MRV2 的 PoolingRunner 不支持 plugin pooling task，EngineCore 初始化即失败；与 #21612 同根因。1 failed, 1 passed。[vllm-ascend]，缺陷。",,,是
+tests/entrypoints/multimodal/openai/responses/test_image.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_batched_chat_completions.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat_completion.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat_completion_with_prompt_embeds.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat_echo.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat_error.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_chat_logit_bias_validation.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py,unknown,assert None is not None（tool_calls 为空，reasoning 已输出）,仅 watermarked+enable_thinking+tool_choice=auto+非流式 一组失败：reasoning 占满 max_tokens 未产出 tool_calls，其余 29 项通过，属模型采样波动。[vllm 上游]，非缺陷。,无法执行-用例,,是
+tests/entrypoints/openai/chat_completion/test_include_reasoning.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_logprob_token_ids.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_non_object_body_validation.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_root_path.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_thinking_token_budget.py,passed,,,,,是
+tests/entrypoints/openai/chat_completion/test_thinking_token_budget_validation.py,passed,,,,,是
+tests/entrypoints/openai/completion/test_completion_error.py,passed,,,,,是
+tests/entrypoints/openai/completion/test_completion_with_prompt_embeds.py,passed,,,,,是
+tests/entrypoints/openai/completion/test_lora_resolvers.py,passed,,,,,是
+tests/entrypoints/openai/completion/test_prompt_validation.py,passed,,,,,是
+tests/entrypoints/openai/completion/test_token_in_token_out.py,passed,,,,,是
+tests/entrypoints/openai/correctness/test_lmeval.py,passed,,,,,是
+tests/entrypoints/openai/models/test_models.py,passed,,,,,是
+tests/entrypoints/openai/parser/test_harmony_render_parity.py,passed,,,,,是
+tests/entrypoints/openai/parser/test_harmony_utils.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_basic.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_errors.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_function_call.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_function_call_parsing.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_harmony_utils.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_namespace_tool_separator.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_parsable_context_unit.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_protocol.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_response_input_to_harmony.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_responses_utils.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_sampling_params.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_serving_responses.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_simple.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_stateful.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_streaming_events.py,passed,,,,,是
+tests/entrypoints/openai/responses/test_structured_output.py,passed,,,,,是
+tests/entrypoints/openai/test_chunked_prompt.py,passed,,,,,是
+tests/entrypoints/openai/test_reasoning_enable_thinking.py,passed,,,,,是
+tests/entrypoints/openai/test_render_parity.py,passed,,,,,是
+tests/entrypoints/openai/test_render_token_offsets.py,passed,,,,,是
+tests/entrypoints/openai/test_return_token_ids.py,passed,,,,,是
+tests/entrypoints/openai/test_return_tokens_as_ids.py,passed,,,,,是
+tests/entrypoints/openai/test_session_id.py,passed,,,,,是
+tests/entrypoints/openai/test_stop_token_ids.py,passed,,,,,是
+tests/entrypoints/openai/test_tool_calls_serialization.py,passed,,,,,是
+tests/entrypoints/openai/test_tool_choice_content_none.py,passed,,,,,是
+tests/entrypoints/pooling/basic/test_encode.py,passed,,,,,是
+tests/entrypoints/pooling/basic/test_tiling_engine.py,passed,,,,,是
+tests/entrypoints/pooling/basic/test_truncation.py,passed,,,,,是
+tests/entrypoints/pooling/classify/test_offline.py,passed,,,,,是
+tests/entrypoints/pooling/classify/test_online_vision.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_cohere_online.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_cohere_online_vision.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_cohere_openai_parity.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_correctness_mteb.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_io_processor.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_offline.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_online.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_online_dimensions.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_online_long_text.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_online_vision.py,passed,,,,,是
+tests/entrypoints/pooling/embed/test_protocol.py,passed,,,,,是
+tests/entrypoints/pooling/reward/test_token_reward_offline.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_bi_encoder_offline.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_bi_encoder_online.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_cross_encoder_correctness_mteb.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_cross_encoder_offline.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_cross_encoder_online_vision.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_io_processor_unit.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_jina_ranking_io_processor_unit.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_late_interaction_offline.py,passed,,,,,是
+tests/entrypoints/pooling/scoring/test_utils.py,passed,,,,,是
+tests/entrypoints/pooling/test_factories.py,passed,,,,,是
+tests/entrypoints/pooling/test_io_processor.py,passed,,,,,是
+tests/entrypoints/pooling/test_utils.py,passed,,,,,是
+tests/entrypoints/pooling/token_classify/test_offline.py,passed,,,,,是
+tests/entrypoints/pooling/token_embed/test_offline.py,failed,EZ0020: Parameter key of aclnnScatterPaKvCache has incorrect dtype DT_FLOAT；EngineDeadError,"[#24076] late chunking with float32 KV fails in npu_scatter_pa_kv_cache (DT_FLOAT unsupported) case failed: tests/entrypoints/pooling/token_embed/test_offline.py；test_late_chunking_recompute_cached_prefix_with_chunked_prefill 使用 float32 KV cache，scatter 收到 float32 key 报 161002 → EngineDeadError；其余 13 条通过（1 failed, 13 passed）。[vllm-ascend]，缺陷。",,,是
+tests/entrypoints/pooling/token_embed/test_online.py,passed,,,,,是
+tests/entrypoints/scale_out/derender/test_derender_parity.py,passed,,,,,是
+tests/entrypoints/scale_out/derender/test_derender_stream.py,passed,,,,,是
+tests/entrypoints/scale_out/render/test_launch_render.py,passed,,,,,是
+tests/entrypoints/scale_out/render/test_render.py,unknown,pydantic_core.ValidationError: gpt_oss_mxfp4 quantization is currently not supported in npu,"setup 阶段 ModelConfig 直接拒绝 gpt_oss_mxfp4 量化，NPU 不支持该量化格式。52 passed, 1 error。[vllm-ascend]，非缺陷。",无法执行-后端,,是
+tests/entrypoints/scale_out/render/test_render_multimodal.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_generate_stream.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_mm_serde.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_protocol.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_serving_multimodal_tokens.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_serving_tokens.py,passed,,,,,是
+tests/entrypoints/scale_out/token_in_token_out/test_tokens_logprobs.py,passed,,,,,是
+tests/entrypoints/serve/dev/rpc/test_collective_rpc.py,passed,,,,,是
+tests/entrypoints/serve/exception_handling/test_validation_exception_handler.py,passed,,,,,是
+tests/entrypoints/serve/instrumentator/test_basic.py,passed,,,,,是
+tests/entrypoints/serve/instrumentator/test_metrics.py,unknown,AssertionError: vllm:iteration_tokens_total_sum expected value of 200 did not match found value 184.0,"[#20181] 184=100 prompt+84 generation，10 个请求实际生成 84 tokens，用例把 max_tokens 当作实际生成数。3 failed, 13 passed, 3 skipped。[vllm 上游]，非缺陷。",无法执行-用例,,是
+tests/entrypoints/serve/instrumentator/test_orca_metrics.py,passed,,,,,是
+tests/entrypoints/serve/lora/test_lora_adapters.py,passed,,,,,是
+tests/entrypoints/serve/lora/test_serving_models.py,passed,,,,,是
+tests/entrypoints/serve/middleware/test_authentication_middleware.py,passed,,,,,是
+tests/entrypoints/serve/sagemaker/test_sagemaker_handler_overrides.py,passed,,,,,是
+tests/entrypoints/serve/sagemaker/test_sagemaker_lora_adapters.py,passed,,,,,是
+tests/entrypoints/serve/sagemaker/test_sagemaker_middleware_integration.py,passed,,,,,是
+tests/entrypoints/serve/sagemaker/test_sagemaker_stateful_sessions.py,passed,,,,,是
+tests/entrypoints/serve/tokenize/test_serving_tokenization.py,passed,,,,,是
+tests/entrypoints/serve/tokenize/test_tokenization.py,passed,,,,,是
+tests/entrypoints/serve/tokenize/test_tokenization_vlm.py,passed,,,,,是
+tests/entrypoints/serve/tokenize/test_tokenize_then_chat_vlm.py,passed,,,,,是
+tests/entrypoints/serve/utils/test_api_utils.py,passed,,,,,是
+tests/entrypoints/serve/utils/test_fingerprint.py,passed,,,,,是
+tests/entrypoints/serve/utils/test_request_logger.py,passed,,,,,是
+tests/entrypoints/speech_to_text/test_speech_to_text_cancellation.py,passed,,,,,是
+tests/entrypoints/speech_to_text/test_upload_size_limit.py,passed,,,,,是
+tests/entrypoints/speech_to_text/transcription/test_chunk_timestamp_offset.py,passed,,,,,是
+tests/entrypoints/speech_to_text/transcription/test_qwen3_asr_sanitize_prompt.py,passed,,,,,是
+tests/entrypoints/speech_to_text/transcription/test_transcription_inter_chunk_spacing.py,passed,,,,,是
+tests/entrypoints/unit_tests/test_context.py,passed,,,,,是
+tests/entrypoints/unit_tests/test_non_object_body_validation.py,passed,,,,,是
+tests/entrypoints/unit_tests/test_remote_vllm_server.py,passed,,,,,是
 tests/evals/mrcr/test_mrcr_correctness.py,failed,AssertionError: MRCR thresholds failed: match_ratio_n8: 0.7032 < 0.7600 - 0.0500,[#21618] MRCR correctness case failed: tests/evals/mrcr/test_mrcr_correctness.py；n8 长上下文聚合精度低于阈值。1 failed。[vllm-ascend]，缺陷。,,,
 tests/fusion/test_quant_activation_contract.py,passed,,,,,
 tests/ir/test_inplace_op.py,passed,,,,,
@@ -1176,12 +1176,12 @@ tests/tool_parsers/test_step3p5_tool_parser.py,passed,,,,,
 tests/tool_parsers/test_structural_tag_registry.py,passed,,,,,
 tests/tool_parsers/test_utils.py,passed,,,,,
 tests/tool_parsers/test_xlam_tool_parser.py,passed,,,,,
-tests/tool_use/test_chat_completion_request_validations.py,passed,,,,,
-tests/tool_use/test_gemma4_responses_adjust_request.py,passed,,,,,
-tests/tool_use/test_kimi_k3_tool_parser.py,passed,,,,,
-tests/tool_use/test_muse_glimmer.py,passed,,,,,
-tests/tool_use/test_responses_request_validations.py,passed,,,,,
-tests/tool_use/test_tool_choice_required.py,passed,,,,,
+tests/tool_use/test_chat_completion_request_validations.py,passed,,,,,是
+tests/tool_use/test_gemma4_responses_adjust_request.py,passed,,,,,是
+tests/tool_use/test_kimi_k3_tool_parser.py,passed,,,,,是
+tests/tool_use/test_muse_glimmer.py,passed,,,,,是
+tests/tool_use/test_responses_request_validations.py,passed,,,,,是
+tests/tool_use/test_tool_choice_required.py,passed,,,,,是
 tests/tools/test_config_validator.py,passed,,,,,
 tests/tools/test_docker_build_metadata_args.py,passed,,,,,
 tests/tracing/test_loading_tracing.py,passed,,,,,

@@ -8,23 +8,23 @@ tests/distributed/test_muse_spark_decode_moe.py,skipped,Muse Spark ROCm model pa
 tests/distributed/test_muse_spark_token_shard.py,skipped,Need at least 2 GPUs to run the test.,上游平台专属用例（Need at least 2 GPUs to run the test.），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
 tests/distributed/test_nvlink_fabric.py,passed,,,,v0.35.0,
 tests/distributed/test_pp_transport.py,skipped,copy engines need NVLink-connected CUDA GPUs or xGMI-connected gfx950；multi-node chains need CUDA,上游平台专属用例（copy engines need NVLink-connected CUDA GPUs or xGMI-connected gfx950），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
-tests/entrypoints/common/test_stale_rust_frontend.py,passed,,,,v0.35.0,
-tests/entrypoints/generate/structured_decisions/test_clef_raw_pooling_e2e.py,unknown,collected 0 items（test_clef_raw_pooling_e2e.py 为 0 字节空文件，pytest exit code 5）,用例文件在 v0.35.0 源码中为空文件，pytest 未收集到任何用例，不是有效 pytest 用例。[vllm 上游]，非缺陷,无法执行-用例,v0.35.0,
-tests/entrypoints/generate/structured_decisions/test_slot_decision_e2e.py,skipped,block attention needs a CUDA GPU,上游平台专属用例（block attention needs a CUDA GPU），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
-tests/entrypoints/generate/structured_decisions/test_slot_strategy.py,passed,,,,v0.35.0,
-tests/entrypoints/llm/test_renderer_workers_default.py,passed,,,,v0.35.0,
-tests/entrypoints/openai/chat_completion/test_response_template_parser.py,passed,,,,v0.35.0,
-tests/entrypoints/openai/responses/test_harmony_logprobs.py,passed,,,,v0.35.0,
-tests/entrypoints/pooling/embed/test_online_dual_encoder.py,passed,,,,v0.35.0,
-tests/entrypoints/pooling/test_pooling_prompt_limit.py,passed,,,,v0.35.0,
-tests/entrypoints/scale_out/token_in_token_out/test_logprobs_render.py,passed,,,,v0.35.0,
-tests/entrypoints/scale_out/token_in_token_out/test_mm_cache_state_drift.py,passed,,,,v0.35.0,
-tests/entrypoints/serve/instrumentator/readiness/test_ready_multi_gpu.py,skipped,Need at least 2 GPUs to run the test.,上游平台专属用例（Need at least 2 GPUs to run the test.），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
-tests/entrypoints/serve/instrumentator/readiness/test_ready_single_gpu.py,skipped,Requires CUDA,上游平台专属用例（Requires CUDA），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
-tests/entrypoints/serve/middleware/test_scaling_middleware.py,passed,,,,v0.35.0,
-tests/entrypoints/serve/sagemaker/test_sagemaker_invocation_validation.py,passed,,,,v0.35.0,
-tests/entrypoints/serve/tokenize/test_max_tokenize_tokens.py,passed,,,,v0.35.0,
-tests/entrypoints/serve/tokenize/test_tokenize_matches_chat.py,passed,,,,v0.35.0,
+tests/entrypoints/common/test_stale_rust_frontend.py,passed,,,,v0.35.0,是
+tests/entrypoints/generate/structured_decisions/test_clef_raw_pooling_e2e.py,unknown,collected 0 items（test_clef_raw_pooling_e2e.py 为 0 字节空文件，pytest exit code 5）,用例文件在 v0.35.0 源码中为空文件，pytest 未收集到任何用例，不是有效 pytest 用例。[vllm 上游]，非缺陷,无法执行-用例,v0.35.0,是
+tests/entrypoints/generate/structured_decisions/test_slot_decision_e2e.py,skipped,block attention needs a CUDA GPU,上游平台专属用例（block attention needs a CUDA GPU），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,是
+tests/entrypoints/generate/structured_decisions/test_slot_strategy.py,passed,,,,v0.35.0,是
+tests/entrypoints/llm/test_renderer_workers_default.py,passed,,,,v0.35.0,是
+tests/entrypoints/openai/chat_completion/test_response_template_parser.py,passed,,,,v0.35.0,是
+tests/entrypoints/openai/responses/test_harmony_logprobs.py,passed,,,,v0.35.0,是
+tests/entrypoints/pooling/embed/test_online_dual_encoder.py,passed,,,,v0.35.0,是
+tests/entrypoints/pooling/test_pooling_prompt_limit.py,passed,,,,v0.35.0,是
+tests/entrypoints/scale_out/token_in_token_out/test_logprobs_render.py,passed,,,,v0.35.0,是
+tests/entrypoints/scale_out/token_in_token_out/test_mm_cache_state_drift.py,passed,,,,v0.35.0,是
+tests/entrypoints/serve/instrumentator/readiness/test_ready_multi_gpu.py,skipped,Need at least 2 GPUs to run the test.,上游平台专属用例（Need at least 2 GPUs to run the test.），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,是
+tests/entrypoints/serve/instrumentator/readiness/test_ready_single_gpu.py,skipped,Requires CUDA,上游平台专属用例（Requires CUDA），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,是
+tests/entrypoints/serve/middleware/test_scaling_middleware.py,passed,,,,v0.35.0,是
+tests/entrypoints/serve/sagemaker/test_sagemaker_invocation_validation.py,passed,,,,v0.35.0,是
+tests/entrypoints/serve/tokenize/test_max_tokenize_tokens.py,passed,,,,v0.35.0,是
+tests/entrypoints/serve/tokenize/test_tokenize_matches_chat.py,passed,,,,v0.35.0,是
 tests/examples/test_offline_examples.py,unknown,"9 passed, 7 failed；5 个子示例因 meta-llama gated repo 403（Llama-3.2-1B-Instruct/Llama-2-13b-chat-hf/Llama-3.1-8B-Instruct），multimodal-vision-language-multi-image 拉取 S3 图片超时，features-tensorize-opt-125m 报 GPUWorker.save_tensorized_model is not validated on Ascend",16 个子示例中 9 passed、7 failed：basic-chat/llama2-cpu-offload/audio-language/eagle/eagle3 因 meta-llama 授权模型 403 无法访问，multi-image 因 vllm-public-assets S3 下载超时，tensorize 因昇腾未实现 save_tensorized_model 失败。[环境]，非缺陷,无法执行-权限,v0.35.0,
 tests/kernels/attention/test_dcp_indexer_rocm.py,skipped,ROCm DCP indexer,上游平台专属用例（ROCm DCP indexer），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
 tests/kernels/attention/test_deepgemm_paged_mqa_metadata.py,skipped,needs DeepGEMM on SM90 or SM100,上游平台专属用例（needs DeepGEMM on SM90 or SM100），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
@@ -183,7 +183,7 @@ tests/parser/engine/test_muse.py,passed,,,,v0.35.0,
 tests/quantization/test_cpu_int8_w4a8.py,skipped,skipping Arm CPU-only tests,上游 CPU-only（Arm）用例，仅在 CPU 平台运行，NPU 平台跳过，昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
 tests/quantization/test_fp8_dequant.py,skipped,FP8 linear kernels need a GPU,上游平台专属用例（FP8 linear kernels need a GPU），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
 tests/quantization/test_modelopt_nvfp4_embedding.py,passed,,,,v0.35.0,
-tests/quantization/test_online_int4_lm_head.py,unknown,"2 failed, 12 passed, 4 skipped；ValueError: online quantization is currently not supported in npu.",NPU 不支持在线量化，用例初始化即报错，属昇腾后端暂不支持的能力。[vllm-ascend]，非缺陷,无法执行-后端,v0.35.0,
+tests/quantization/test_online_int4_lm_head.py,unknown,"2 failed, 12 passed, 4 skipped；ValueError: online quantization is currently not supported in npu.",NPU 不支持在线量化，用例初始化即报错，属昇腾后端暂不支持的能力。[vllm-ascend]，非缺陷,无法执行-后端,v0.35.0,是
 tests/quantization/test_online_loading.py,unknown,"1 passed, 5 errors；AssertionError: Torch not compiled with CUDA enabled",用例依赖 CUDA 设备，NPU 镜像 torch 未编译 CUDA，属 CUDA 专属测试，昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,
 tests/renderers/test_deepseek_v32.py,passed,,,,v0.35.0,
 tests/renderers/test_media_io_kwargs.py,passed,,,,v0.35.0,
@@ -191,7 +191,7 @@ tests/renderers/test_numpy_embedding_byteorder.py,unknown,"2 failed, 48 passed�
 tests/renderers/test_tokenizer_pool.py,passed,,,,v0.35.0,
 tests/rocm/test_aiter_untuned_shapes.py,passed,,,,v0.35.0,
 tests/utils_/test_file_utils.py,passed,,,,v0.35.0,
-tests/utils_/test_rocm_rtld_global_skip.py,passed,,,,v0.35.0,
+tests/utils_/test_rocm_rtld_global_skip.py,passed,,,,v0.35.0,是
 tests/utils_/test_rocm_vram_lookup.py,passed,,,,v0.35.0,
 tests/v1/attention/mxfp4_mla/test_mxfp4_mla_plumbing.py,passed,,,,v0.35.0,
 tests/v1/attention/mxfp4_mla/test_mxfp4_mla_read.py,skipped,mxfp4_mla needs CDNA 3 or 4 (gfx942 or gfx950)；needs gfx950,上游平台专属用例（mxfp4_mla needs CDNA 3 or 4 (gfx942 or gfx950)），昇腾不适用。[vllm 上游]，非缺陷,无法执行-后端,v0.35.0,

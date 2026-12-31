@@ -6,18 +6,18 @@ tests/config/test_speculative_draft_limits_max_model_len.py,failed,E   pydantic_
 tests/config/test_watchdog_config.py,passed,,,,v0.33.0,
 tests/distributed/test_cpu_all_reduce.py,passed,,,,v0.33.0,
 tests/distributed/test_minimax_m3_indexer_cp_tp.py,skipped,需要 4 卡且依赖 AMD aiter 算子库,需要 4 卡且依赖 AMD aiter 算子库,无法执行-后端,v0.33.0,
-tests/entrypoints/anthropic/test_error_type_mapping.py,passed,,,,v0.33.0,
-tests/entrypoints/common/test_cli_args.py,passed,,,,v0.33.0,
-tests/entrypoints/common/test_offline.py,passed,,,,v0.33.0,
-tests/entrypoints/common/test_startup.py,passed,,,,v0.33.0,
-tests/entrypoints/generate/structured_decisions/test_decisions.py,passed,,,,v0.33.0,
-tests/entrypoints/generate/structured_decisions/test_joint_e2e.py,skipped,large_gpu_mark(min_gb=80) 要求 80GB 显存，当前卡 32G,large_gpu_mark(min_gb=80) 要求 80GB 显存，当前卡 32G,无法执行-显存,v0.33.0,
-tests/entrypoints/openai/chat_completion/test_message_assembly.py,passed,,,,v0.33.0,
-tests/entrypoints/openai/chat_completion/test_stream_processor.py,passed,,,,v0.33.0,
-tests/entrypoints/openai/decisions/test_decisions_e2e.py,passed,,,,v0.33.0,
-tests/entrypoints/pooling/token_embed/test_late_chunking.py,passed,,,,v0.33.0,
-tests/entrypoints/rl/state_transitions/test_pause_multi_frontend.py,passed,,,,v0.33.0,
-tests/entrypoints/scale_out/derender/test_logprobs_endpoint_parity.py,passed,,,,v0.33.0,
+tests/entrypoints/anthropic/test_error_type_mapping.py,passed,,,,v0.33.0,是
+tests/entrypoints/common/test_cli_args.py,passed,,,,v0.33.0,是
+tests/entrypoints/common/test_offline.py,passed,,,,v0.33.0,是
+tests/entrypoints/common/test_startup.py,passed,,,,v0.33.0,是
+tests/entrypoints/generate/structured_decisions/test_decisions.py,passed,,,,v0.33.0,是
+tests/entrypoints/generate/structured_decisions/test_joint_e2e.py,skipped,large_gpu_mark(min_gb=80) 要求 80GB 显存，当前卡 32G,large_gpu_mark(min_gb=80) 要求 80GB 显存，当前卡 32G,无法执行-显存,v0.33.0,是
+tests/entrypoints/openai/chat_completion/test_message_assembly.py,passed,,,,v0.33.0,是
+tests/entrypoints/openai/chat_completion/test_stream_processor.py,passed,,,,v0.33.0,是
+tests/entrypoints/openai/decisions/test_decisions_e2e.py,passed,,,,v0.33.0,是
+tests/entrypoints/pooling/token_embed/test_late_chunking.py,passed,,,,v0.33.0,是
+tests/entrypoints/rl/state_transitions/test_pause_multi_frontend.py,passed,,,,v0.33.0,是
+tests/entrypoints/scale_out/derender/test_logprobs_endpoint_parity.py,passed,,,,v0.33.0,是
 tests/kernels/attention/test_flash_attn_interface.py,passed,,,,v0.33.0,
 tests/kernels/attention/test_indexer_msa.py,skipped,用例声明 MiniMax-M3 MSA indexer 为 AMD 专用,用例声明 MiniMax-M3 MSA indexer 为 AMD 专用,无法执行-后端,v0.33.0,
 tests/kernels/attention/test_minimax_m3_indexer_cp.py,skipped,用例要求 CUDA 或 ROCm 后端,用例要求 CUDA 或 ROCm 后端,无法执行-后端,v0.33.0,
@@ -118,8 +118,8 @@ tests/renderers/chat_utils/test_text_only.py,passed,,,,v0.33.0,
 tests/renderers/chat_utils/test_tool_call.py,passed,,,,v0.33.0,
 tests/renderers/chat_utils/test_video.py,passed,,,,v0.33.0,
 tests/renderers/chat_utils/test_vision_chunk.py,passed,,,,v0.33.0,
-tests/tool_use/test_muse.py,passed,,,,v0.33.0,
-tests/tool_use/test_muse_parse_delta.py,skipped,本地未找到 Muse checkpoint,本地未找到 Muse checkpoint,无法执行-环境,v0.33.0,
+tests/tool_use/test_muse.py,passed,,,,v0.33.0,是
+tests/tool_use/test_muse_parse_delta.py,skipped,本地未找到 Muse checkpoint,本地未找到 Muse checkpoint,无法执行-环境,v0.33.0,是
 tests/tools/test_check_trust_remote_code.py,passed,,,,v0.33.0,
 tests/tools/test_kernel_symbol_map.py,passed,,,,v0.33.0,
 tests/transformers_utils/test_beam_config.py,passed,,,,v0.33.0,

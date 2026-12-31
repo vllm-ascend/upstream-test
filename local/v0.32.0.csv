@@ -21,34 +21,34 @@ tests/distributed/test_eplb_migration_scheduler.py,passed,,,,v0.32.0,
 tests/distributed/test_flashinfer_pcie_ipc_all_reduce.py,failed,AttributeError: 'GroupCoordinatorPatch' object has no attribute 'backend',1 failed 7 passed。vllm_ascend/patch/worker/patch_distributed.py:223 destroy() 访问 self.backend，但 GroupCoordinatorPatch 未定义该属性（上游新增 backend 字段未同步），属 vllm-ascend 补丁代码缺陷。,,v0.32.0,
 tests/distributed/test_weight_transfer_m2n.py,unknown,AssertionError: Torch not compiled with CUDA enabled,3 个子用例初始化 CUDA 设备，昇腾镜像里的 torch 没有 CUDA。,无法执行-后端,v0.32.0,
 tests/distributed/test_weight_transfer_nccl_uid.py,unknown,ValueError: NCCL only supports CUDA and ROCm backends,Ascend 后端不支持 NCCL 建链,无法执行-后端,v0.32.0,
-tests/entrypoints/cli/test_serve.py,passed,,,,v0.32.0,
-tests/entrypoints/generate/structured_decisions/test_question_types.py,passed,,,,v0.32.0,
-tests/entrypoints/generate/structured_decisions/test_strategies.py,passed,,,,v0.32.0,
-tests/entrypoints/generate/structured_decisions/test_structured_decisions_e2e.py,failed,triton.compiler.errors.CompilationError: at 78:30（vllm_ascend/worker/v2/sample/bad_words.py:167 _bad_words_kernel），13 个 ERROR: Server exited unexpectedly.,server 启动阶段 EngineCore 编译 vllm_ascend 的 bad_words triton kernel 失败，13 个子用例全部 ERROR。,,v0.32.0,
-tests/entrypoints/launchers/render/test_app_state.py,unknown,"pydantic ValidationError: Value error, gpt_oss_mxfp4 quantization is currently not supported in npu",2 failed。用例用 openai/gpt-oss-20b（gpt_oss_mxfp4）构造 ModelConfig，vllm-ascend 明确拒绝 mxfp4 量化，创建配置阶段即失败。属 NPU 后端不支持该量化格式，与用例逻辑无关，无法通过改用例绕过（需后端支持 mxfp4）。,无法执行-后端,v0.32.0,
-tests/entrypoints/launchers/test_balanced_accepts.py,passed,,,,v0.32.0,
-tests/entrypoints/launchers/test_grpc_health.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
-tests/entrypoints/openai/completion/test_completion_text_offset.py,passed,,,,v0.32.0,
-tests/entrypoints/openai/test_penalty_default_resolution.py,passed,,,,v0.32.0,
-tests/entrypoints/openai/test_watermarking.py,passed,,,,v0.32.0,
-tests/entrypoints/pooling/scoring/test_late_interaction_serving.py,passed,,,,v0.32.0,
-tests/entrypoints/rl/return_routed_experts/test_openai_api.py,passed,,,,v0.32.0,
-tests/entrypoints/rl/return_routed_experts/test_route_request_bodies.py,passed,,,,v0.32.0,
-tests/entrypoints/rl/return_routed_experts/test_scale_out_api.py,passed,,,,v0.32.0,
-tests/entrypoints/rl/state_transitions/test_pause_resume.py,failed,"requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=8770): Read timed out. (read timeout=15)",2 failed 10 passed。MRV1-wait 与 MRV2-wait 的 /pause 在 15s 内无响应，同文件 abort/keep 模式通过，说明 wait 语义（等待在飞请求完成后暂停）在 Ascend 服务端未正确实现或阻塞，属 vllm-ascend 服务端状态机问题。,,v0.32.0,
-tests/entrypoints/rl/state_transitions/test_sleep.py,unknown,OSError: You are trying to access a gated repo,模型仓为 gated repo，需 HF 授权；当前容器未登录或无权限，返回 gated 错误,无法执行-权限,v0.32.0,
-tests/entrypoints/rl/state_transitions/test_weight_checker.py,failed,requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http://localhost:8770/weight_checker,2 failed 5 passed 3 skipped。checksum/reset 两个用例调用 /weight_checker 均返回 500，客户端日志无服务端栈。RL weight_checker 端点在 Ascend 服务端实现有缺陷（前次同版本复现一致）。,,v0.32.0,
-tests/entrypoints/rl/weight_transfer/test_offline.py,failed,NotImplementedError: Method 'shutdown_weight_transfer_engine' is not implemented.; ValueError: FRACTAL_NZ mode is enabled...,3 failed 2 passed。上游在 gpu_worker.py:1498 实现 shutdown_weight_transfer_engine，NPUWorker 继承 WorkerBase 未实现；且 vllm-ascend 默认开启 FRACTAL_NZ 并对 RL 场景主动 raise，要求 weight_nz_mode=0 或 rl_config，与上游用例默认配置冲突。均属 vllm-ascend 未适配，可通过实现接口/提供默认值修复。,,v0.32.0,
-tests/entrypoints/rl/weight_transfer_metrics/test_across_api_servers_metrics.py,unknown,AssertionError: Torch not compiled with CUDA enabled (test_across_api_servers_metrics.py:57 .cuda()),重跑后 1 failed。用例第 57 行直接调用 .cuda()，写明需要 CUDA 后端，NPU 环境的 torch 未编译 CUDA,无法执行-后端,v0.32.0,
-tests/entrypoints/rl/weight_transfer_metrics/test_weight_operation_metrics.py,passed,,,,v0.32.0,
-tests/entrypoints/scale_out/derender/test_generate_logprobs_conversion.py,passed,,,,v0.32.0,
-tests/entrypoints/scale_out/ec_integration/test_scale_out_ec_e2e.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,
-tests/entrypoints/scale_out/test_factories.py,passed,,,,v0.32.0,
-tests/entrypoints/serve/middleware/test_cors_middleware.py,passed,,,,v0.32.0,
-tests/entrypoints/serve/test_profile_api_router.py,passed,,,,v0.32.0,
-tests/entrypoints/serve/utils/test_sse_keep_alive.py,passed,,,,v0.32.0,
-tests/entrypoints/unit_tests/test_chat_billing_header.py,passed,,,,v0.32.0,
-tests/entrypoints/unit_tests/test_download_kernels_cli.py,passed,,,,v0.32.0,
+tests/entrypoints/cli/test_serve.py,passed,,,,v0.32.0,是
+tests/entrypoints/generate/structured_decisions/test_question_types.py,passed,,,,v0.32.0,是
+tests/entrypoints/generate/structured_decisions/test_strategies.py,passed,,,,v0.32.0,是
+tests/entrypoints/generate/structured_decisions/test_structured_decisions_e2e.py,failed,triton.compiler.errors.CompilationError: at 78:30（vllm_ascend/worker/v2/sample/bad_words.py:167 _bad_words_kernel），13 个 ERROR: Server exited unexpectedly.,server 启动阶段 EngineCore 编译 vllm_ascend 的 bad_words triton kernel 失败，13 个子用例全部 ERROR。,,v0.32.0,是
+tests/entrypoints/launchers/render/test_app_state.py,unknown,"pydantic ValidationError: Value error, gpt_oss_mxfp4 quantization is currently not supported in npu",2 failed。用例用 openai/gpt-oss-20b（gpt_oss_mxfp4）构造 ModelConfig，vllm-ascend 明确拒绝 mxfp4 量化，创建配置阶段即失败。属 NPU 后端不支持该量化格式，与用例逻辑无关，无法通过改用例绕过（需后端支持 mxfp4）。,无法执行-后端,v0.32.0,是
+tests/entrypoints/launchers/test_balanced_accepts.py,passed,,,,v0.32.0,是
+tests/entrypoints/launchers/test_grpc_health.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,是
+tests/entrypoints/openai/completion/test_completion_text_offset.py,passed,,,,v0.32.0,是
+tests/entrypoints/openai/test_penalty_default_resolution.py,passed,,,,v0.32.0,是
+tests/entrypoints/openai/test_watermarking.py,passed,,,,v0.32.0,是
+tests/entrypoints/pooling/scoring/test_late_interaction_serving.py,passed,,,,v0.32.0,是
+tests/entrypoints/rl/return_routed_experts/test_openai_api.py,passed,,,,v0.32.0,是
+tests/entrypoints/rl/return_routed_experts/test_route_request_bodies.py,passed,,,,v0.32.0,是
+tests/entrypoints/rl/return_routed_experts/test_scale_out_api.py,passed,,,,v0.32.0,是
+tests/entrypoints/rl/state_transitions/test_pause_resume.py,failed,"requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=8770): Read timed out. (read timeout=15)",2 failed 10 passed。MRV1-wait 与 MRV2-wait 的 /pause 在 15s 内无响应，同文件 abort/keep 模式通过，说明 wait 语义（等待在飞请求完成后暂停）在 Ascend 服务端未正确实现或阻塞，属 vllm-ascend 服务端状态机问题。,,v0.32.0,是
+tests/entrypoints/rl/state_transitions/test_sleep.py,unknown,OSError: You are trying to access a gated repo,模型仓为 gated repo，需 HF 授权；当前容器未登录或无权限，返回 gated 错误,无法执行-权限,v0.32.0,是
+tests/entrypoints/rl/state_transitions/test_weight_checker.py,failed,requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http://localhost:8770/weight_checker,2 failed 5 passed 3 skipped。checksum/reset 两个用例调用 /weight_checker 均返回 500，客户端日志无服务端栈。RL weight_checker 端点在 Ascend 服务端实现有缺陷（前次同版本复现一致）。,,v0.32.0,是
+tests/entrypoints/rl/weight_transfer/test_offline.py,failed,NotImplementedError: Method 'shutdown_weight_transfer_engine' is not implemented.; ValueError: FRACTAL_NZ mode is enabled...,3 failed 2 passed。上游在 gpu_worker.py:1498 实现 shutdown_weight_transfer_engine，NPUWorker 继承 WorkerBase 未实现；且 vllm-ascend 默认开启 FRACTAL_NZ 并对 RL 场景主动 raise，要求 weight_nz_mode=0 或 rl_config，与上游用例默认配置冲突。均属 vllm-ascend 未适配，可通过实现接口/提供默认值修复。,,v0.32.0,是
+tests/entrypoints/rl/weight_transfer_metrics/test_across_api_servers_metrics.py,unknown,AssertionError: Torch not compiled with CUDA enabled (test_across_api_servers_metrics.py:57 .cuda()),重跑后 1 failed。用例第 57 行直接调用 .cuda()，写明需要 CUDA 后端，NPU 环境的 torch 未编译 CUDA,无法执行-后端,v0.32.0,是
+tests/entrypoints/rl/weight_transfer_metrics/test_weight_operation_metrics.py,passed,,,,v0.32.0,是
+tests/entrypoints/scale_out/derender/test_generate_logprobs_conversion.py,passed,,,,v0.32.0,是
+tests/entrypoints/scale_out/ec_integration/test_scale_out_ec_e2e.py,skipped,collected 0 items / 1 skipped,模块级 skip（collected 0 items / 1 skipped），用例依赖的 CUDA/ROCm 后端或平台条件不满足，未收集到可执行用例,无法执行-后端,v0.32.0,是
+tests/entrypoints/scale_out/test_factories.py,passed,,,,v0.32.0,是
+tests/entrypoints/serve/middleware/test_cors_middleware.py,passed,,,,v0.32.0,是
+tests/entrypoints/serve/test_profile_api_router.py,passed,,,,v0.32.0,是
+tests/entrypoints/serve/utils/test_sse_keep_alive.py,passed,,,,v0.32.0,是
+tests/entrypoints/unit_tests/test_chat_billing_header.py,passed,,,,v0.32.0,是
+tests/entrypoints/unit_tests/test_download_kernels_cli.py,passed,,,,v0.32.0,是
 tests/entrypoints/unit_tests/test_offline_utils.py,unknown,ERROR: file or directory not found: tests/entrypoints/unit_tests/test_offline_utils.py（pytest 退出码 4）,本次检出的 vLLM v0.33.0 树里没有该文件，用例已删除。,已删除,v0.32.0,是
 tests/jit_monitor/test_no_runtime_jit_rocm.py,skipped,"全部 skipped：1 skipped（skipif not current_platform.is_rocm()，reason=""Requires ROCm""）",用例以 ROCm 为前置条件，昇腾 NPU 上全部跳过。,无法执行-后端,v0.32.0,
 tests/kernels/attention/test_minimax_m3_fp8_triton_indexer.py,skipped,"全部 skipped：3 skipped（skipif not FP8_CUDA_SUPPORTED，reason=""CUDA FP8 support required""）",要求 CUDA FP8 能力，NPU 上全部跳过。,无法执行-后端,v0.32.0,

@@ -8,9 +8,9 @@ tests/compile/test_inductor_operator_str_patch.py,passed,,,,v0.34.0,
 tests/config/test_step5_mtp_config.py,passed,,,,v0.34.0,
 tests/distributed/test_flashinfer_all_reduce.py,passed,,,,v0.34.0,
 tests/distributed/test_localization.py,passed,,,,v0.34.0,
-tests/entrypoints/launchers/test_grpc_shutdown.py,passed,,,,v0.34.0,
-tests/entrypoints/openai/completion/test_stream_frame_template.py,passed,,,,v0.34.0,
-tests/entrypoints/tool_parsers/test_functiongemma_tool_parser.py,passed,,,,v0.34.0,
+tests/entrypoints/launchers/test_grpc_shutdown.py,passed,,,,v0.34.0,是
+tests/entrypoints/openai/completion/test_stream_frame_template.py,passed,,,,v0.34.0,是
+tests/entrypoints/tool_parsers/test_functiongemma_tool_parser.py,passed,,,,v0.34.0,是
 tests/jit_monitor/test_flydsl_contract.py,skipped,SKIPPED: could not import 'flydsl.compiler.jit_function': No module named 'flydsl',上游用例依赖可选组件 flydsl，当前镜像未安装，用例主动跳过。[环境]，非缺陷。,无法执行-依赖,v0.34.0,
 tests/kernels/attention/test_fused_mqa_topk.py,skipped,SKIPPED: Requires the SM100 fused MQA+top-k extension,上游用例的跳过条件为「Requires the SM100 fused MQA+top-k extension」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
 tests/kernels/attention/test_minimax_m3_index_topk_decode.py,skipped,SKIPPED: ROCm (gfx950) FlyDSL kernels,上游用例的跳过条件为「ROCm (gfx950) FlyDSL kernels」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
@@ -140,7 +140,7 @@ tests/v1/attention/test_mla_prefill_context_nvfp4.py,skipped,SKIPPED: nvfp4_ds_m
 tests/v1/attention/test_mla_prefill_flash_attn.py,unknown,ImportError: cannot import name 'compile_flash_attn_varlen_func_from_specs' from 'vllm.v1.attention.backends.fa_utils',用例引用的 compile_flash_attn_varlen_func_from_specs 在 vllm 0.34.0 的 v1/attention/backends/fa_utils 中不存在，上游接口已变更。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
 tests/v1/attention/test_shardq.py,failed,"RuntimeError: Ascend config is not initialized (vllm_ascend/ascend_config.py:2136)；用例主体另写死 device=""cuda""（test_shardq.py:117/122/125/140）","用例直接调用 ensure_model_parallel_initialized，NPUCommunicator 读取尚未初始化的 Ascend config 抛错；用例主体还写死 device=""cuda""，即使修复配置也无法在 NPU 通过。[vllm 上游]，非缺陷。",,v0.34.0,
 tests/v1/attention/test_unlimited_ocr2.py,unknown,AssertionError: Torch not compiled with CUDA enabled,用例走 CUDA 路径，昇腾镜像的 torch 未编译 CUDA，执行到设备初始化时失败。[环境]，非缺陷。,无法执行-后端,v0.34.0,
-tests/v1/attention/test_xpu_mla_sparse_backend.py,skipped,SKIPPED: XPU sparse MLA backend,上游用例的跳过条件为「XPU sparse MLA backend」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
+tests/v1/attention/test_xpu_mla_sparse_backend.py,skipped,SKIPPED: XPU sparse MLA backend,上游用例的跳过条件为「XPU sparse MLA backend」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,是
 tests/v1/core/test_prompt_block_hash_vectors.py,passed,,,,v0.34.0,
 tests/v1/cudagraph/test_encoder_only_full_cudagraph.py,skipped,SKIPPED: CUDA graphs need CUDA,上游用例的跳过条件为「CUDA graphs need CUDA」，当前环境不满足，用例主动跳过。[vllm 上游]，非缺陷。,无法执行-后端,v0.34.0,
 tests/v1/e2e/spec_decode/draft_model/test_draft_weight_reload.py,passed,,,,v0.34.0,
